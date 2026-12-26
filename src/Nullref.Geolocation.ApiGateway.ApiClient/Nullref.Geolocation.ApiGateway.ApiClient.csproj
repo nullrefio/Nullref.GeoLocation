@@ -1,0 +1,50 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+	<TargetFramework>net10.0</TargetFramework>
+	<Nullable>enable</Nullable>
+	<ImplicitUsings>enable</ImplicitUsings>
+	<GeneratePackageOnBuild>True</GeneratePackageOnBuild>
+	<PackageId>Nullref.Geolocation.ApiGateway.ApiClient</PackageId>
+	<Authors>Nullref Development</Authors>
+	<Product>Client library for GeoLocation API</Product>
+	<Description>Typed .NET client for the Nullref GeoLocation REST API (US ZIP code, city, county, state and metro lookups).</Description>
+	<Copyright>Copyright (c) 2026 Chris Davis</Copyright>
+	<PackageLicenseExpression>MIT</PackageLicenseExpression>
+  </PropertyGroup>
+
+  <ItemGroup>
+	<PackageReference Include="NSwag.MSBuild">
+	  <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+	  <PrivateAssets>all</PrivateAssets>
+	</PackageReference>
+	<PackageReference Include="NodaTime" />
+	<PackageReference Include="System.ComponentModel.Annotations" />
+	<PackageReference Include="System.Text.Json" />
+  </ItemGroup>
+
+  <!--
+    NuGet normalizes version strings (e.g. strips the leading zero from a date-based version
+    like 2026.0914.1148 down to 2026.914.1148), so reconstructing the filename from
+    $(PackageVersion) by hand can miss the real one. @(NuGetPackOutput) is populated by the
+    Pack target itself with the actual produced file path(s).
+  -->
+  <Target Name="CopyNuGetToPrivateFeed" AfterTargets="Pack" Condition="'@(NuGetPackOutput)' != ''">
+	<Copy SourceFiles="@(NuGetPackOutput)"
+		  DestinationFolder="C:\code\nullref-nuget\"
+		  SkipUnchangedFiles="true"
+		  Condition="!$([System.String]::Copy('%(NuGetPackOutput.Identity)').EndsWith('.nuspec'))" />
+  </Target>
+
+  <!--
+	To regenerate model.g.cs from a running API instance:
+	  1. Start Nullref.Geolocation.ApiGateway locally (http://localhost:5200)
+	  2. Run: $(NSwagExe_Net80) run nswag.json /variables:Configuration=Debug
+		 or use the NSwag Studio UI and open nswag.json
+  -->
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="$(AssemblyName).Tests" />
+  </ItemGroup>
+
+</Project>

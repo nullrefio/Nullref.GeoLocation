@@ -1,0 +1,1929 @@
+{
+  "openapi": "3.0.1",
+  "info": {
+    "title": "Nullref GeoLocation API",
+    "description": "REST API wrapper for the GeoLocation service.",
+    "termsOfService": "https://nullref.io",
+    "contact": {
+      "name": "Nullref",
+      "url": "https://nullref.io",
+      "email": "info@nullref.io"
+    },
+    "license": {
+      "name": "License",
+      "url": "https://nullref.io"
+    },
+    "version": "v1"
+  },
+  "paths": {
+    "/api/v1/Location/zip": {
+      "get": {
+        "tags": [
+          "Location"
+        ],
+        "summary": "Resolve a location from a free-form term (ZIP, \"city, state\", or partial text).",
+        "parameters": [
+          {
+            "name": "term",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ZipInfo"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/Location/zip/coordinates": {
+      "get": {
+        "tags": [
+          "Location"
+        ],
+        "summary": "Resolve the ZIP nearest to a coordinate.",
+        "parameters": [
+          {
+            "name": "latitude",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number",
+              "format": "double"
+            }
+          },
+          {
+            "name": "longitude",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number",
+              "format": "double"
+            }
+          },
+          {
+            "name": "isExact",
+            "in": "query",
+            "schema": {
+              "type": "boolean",
+              "default": true
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ZipInfo"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/Location/zip/city-state": {
+      "get": {
+        "tags": [
+          "Location"
+        ],
+        "summary": "Resolve a ZIP from an explicit city and state.",
+        "parameters": [
+          {
+            "name": "city",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "state",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ZipInfo"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/Location/zip/validate": {
+      "get": {
+        "tags": [
+          "Location"
+        ],
+        "summary": "Returns true when the supplied value resolves to a known ZIP code.",
+        "parameters": [
+          {
+            "name": "zipCode",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "boolean"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/Location/state": {
+      "get": {
+        "tags": [
+          "Location"
+        ],
+        "summary": "Look up a single state by name or abbreviation.",
+        "parameters": [
+          {
+            "name": "name",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StateInfo"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/Location/states": {
+      "get": {
+        "tags": [
+          "Location"
+        ],
+        "summary": "Return all states.",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/StateInfo"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/Location/lookup": {
+      "get": {
+        "tags": [
+          "Location"
+        ],
+        "summary": "Return formatted \"City, State Zip\" strings matching the term, ordered by population.",
+        "parameters": [
+          {
+            "name": "term",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/Location/zip/radius": {
+      "get": {
+        "tags": [
+          "Location"
+        ],
+        "summary": "Return the ZIP codes within a radius (in miles) of a coordinate, ordered by distance.",
+        "parameters": [
+          {
+            "name": "latitude",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number",
+              "format": "double"
+            }
+          },
+          {
+            "name": "longitude",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number",
+              "format": "double"
+            }
+          },
+          {
+            "name": "radiusMiles",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number",
+              "format": "double"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ZipInfo"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/Location/county/{fips}": {
+      "get": {
+        "tags": [
+          "Location"
+        ],
+        "summary": "Look up a county by its 5-digit state + county FIPS code (e.g. 13121 = Fulton County, GA).",
+        "parameters": [
+          {
+            "name": "fips",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CountyInfo"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/Location/counties": {
+      "get": {
+        "tags": [
+          "Location"
+        ],
+        "summary": "Return the counties of a state (name or abbreviation), ordered by name.",
+        "parameters": [
+          {
+            "name": "state",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/CountyInfo"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/Location/metro/{cbsa}": {
+      "get": {
+        "tags": [
+          "Location"
+        ],
+        "summary": "Look up a metropolitan / micropolitan area (CBSA) by its 5-digit code, with its counties.",
+        "parameters": [
+          {
+            "name": "cbsa",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MetroInfo"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/Location/zip/{zip}/county-split": {
+      "get": {
+        "tags": [
+          "Location"
+        ],
+        "summary": "Return every county a ZIP touches with the share of its addresses in each, largest first.",
+        "parameters": [
+          {
+            "name": "zip",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ZipCountyInfo"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/Location/zip/{zip}/profile": {
+      "get": {
+        "tags": [
+          "Location"
+        ],
+        "summary": "ACS demographic profile of a ZIP's ZCTA (a PO-box ZIP uses its parent ZCTA), with the state and national figures to compare it to. 404 when the ZIP has no profile.",
+        "parameters": [
+          {
+            "name": "zip",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AreaProfile"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/Location/sources": {
+      "get": {
+        "tags": [
+          "Location"
+        ],
+        "summary": "The upstream data sources behind this API: name, licence, required attribution, vintage loaded and load date.",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/SourceInfo"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/Location/city/details": {
+      "get": {
+        "tags": [
+          "Location"
+        ],
+        "summary": "A city (Census place) with official population, county, metro and Wikidata links. 404 when unknown.",
+        "parameters": [
+          {
+            "name": "city",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "state",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CityDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/Location/city/profile": {
+      "get": {
+        "tags": [
+          "Location"
+        ],
+        "summary": "ACS demographic profile of a city (its Census place) with state and national figures. 404 when none.",
+        "parameters": [
+          {
+            "name": "city",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "state",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AreaProfile"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/Location/county/{fips}/demographic-profile": {
+      "get": {
+        "tags": [
+          "Location"
+        ],
+        "summary": "ACS demographic profile of a county with state and national figures. 404 when none.",
+        "parameters": [
+          {
+            "name": "fips",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AreaProfile"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/Location/zip/{zip}/boundary": {
+      "get": {
+        "tags": [
+          "Location"
+        ],
+        "summary": "The simplified outline of a ZIP's ZCTA as a GeoJSON Feature (geometry is a MultiPolygon, WGS84). 404 for ZIPs without a ZCTA (PO-box, unique, military) or when boundaries are not loaded.",
+        "parameters": [
+          {
+            "name": "zip",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": { }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "AreaProfile": {
+        "type": "object",
+        "properties": {
+          "level": {
+            "type": "string",
+            "nullable": true,
+            "displayName": "Level",
+            "description": "",
+            "allowSort": false
+          },
+          "key": {
+            "type": "string",
+            "nullable": true,
+            "displayName": "Key",
+            "description": "",
+            "allowSort": false
+          },
+          "name": {
+            "type": "string",
+            "nullable": true,
+            "displayName": "Name",
+            "description": "",
+            "allowSort": false
+          },
+          "state": {
+            "type": "string",
+            "nullable": true,
+            "displayName": "State",
+            "description": "",
+            "allowSort": false
+          },
+          "profile": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ProfileInfo"
+              }
+            ],
+            "nullable": true,
+            "displayName": "Profile",
+            "description": "",
+            "allowSort": false
+          },
+          "stateProfile": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ProfileInfo"
+              }
+            ],
+            "nullable": true,
+            "displayName": "State Profile",
+            "description": "",
+            "allowSort": false
+          },
+          "national": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ProfileInfo"
+              }
+            ],
+            "nullable": true,
+            "displayName": "National",
+            "description": "",
+            "allowSort": false
+          }
+        },
+        "additionalProperties": false
+      },
+      "CityDetails": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "nullable": true,
+            "displayName": "Name",
+            "description": "",
+            "allowSort": false
+          },
+          "state": {
+            "type": "string",
+            "nullable": true,
+            "displayName": "State",
+            "description": "",
+            "allowSort": false
+          },
+          "population": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true,
+            "displayName": "Population",
+            "description": "",
+            "allowSort": false
+          },
+          "populationYear": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true,
+            "displayName": "Population Year",
+            "description": "",
+            "allowSort": false
+          },
+          "populationSource": {
+            "type": "string",
+            "nullable": true,
+            "displayName": "Population Source",
+            "description": "",
+            "allowSort": false
+          },
+          "placeType": {
+            "type": "string",
+            "nullable": true,
+            "displayName": "Place Type",
+            "description": "",
+            "allowSort": false
+          },
+          "landAreaSqMi": {
+            "type": "number",
+            "format": "double",
+            "nullable": true,
+            "displayName": "Land Area Sq Mi",
+            "description": "",
+            "allowSort": false
+          },
+          "density": {
+            "type": "number",
+            "format": "double",
+            "nullable": true,
+            "displayName": "Density",
+            "description": "",
+            "allowSort": false
+          },
+          "latitude": {
+            "type": "number",
+            "format": "double",
+            "nullable": true,
+            "displayName": "Latitude",
+            "description": "",
+            "allowSort": false
+          },
+          "longitude": {
+            "type": "number",
+            "format": "double",
+            "nullable": true,
+            "displayName": "Longitude",
+            "description": "",
+            "allowSort": false
+          },
+          "countyFips": {
+            "type": "string",
+            "nullable": true,
+            "displayName": "County Fips",
+            "description": "",
+            "allowSort": false
+          },
+          "county": {
+            "type": "string",
+            "nullable": true,
+            "displayName": "County",
+            "description": "",
+            "allowSort": false
+          },
+          "metro": {
+            "type": "string",
+            "nullable": true,
+            "displayName": "Metro",
+            "description": "",
+            "allowSort": false
+          },
+          "timeZone": {
+            "type": "string",
+            "nullable": true,
+            "displayName": "Time Zone",
+            "description": "",
+            "allowSort": false
+          },
+          "elevationFt": {
+            "type": "number",
+            "format": "double",
+            "nullable": true,
+            "displayName": "Elevation Ft",
+            "description": "",
+            "allowSort": false
+          },
+          "description": {
+            "type": "string",
+            "nullable": true,
+            "displayName": "Description",
+            "description": "",
+            "allowSort": false
+          },
+          "wikidataId": {
+            "type": "string",
+            "nullable": true,
+            "displayName": "Wikidata Id",
+            "description": "",
+            "allowSort": false
+          },
+          "wikipediaUrl": {
+            "type": "string",
+            "nullable": true,
+            "displayName": "Wikipedia Url",
+            "description": "",
+            "allowSort": false
+          },
+          "website": {
+            "type": "string",
+            "nullable": true,
+            "displayName": "Website",
+            "description": "",
+            "allowSort": false
+          },
+          "isCountySeat": {
+            "type": "boolean",
+            "nullable": true,
+            "displayName": "Is County Seat",
+            "description": "",
+            "allowSort": false
+          }
+        },
+        "additionalProperties": false
+      },
+      "CountyHazardInfo": {
+        "type": "object",
+        "properties": {
+          "hazard": {
+            "type": "string",
+            "nullable": true,
+            "displayName": "Hazard",
+            "description": "",
+            "allowSort": false
+          },
+          "riskRating": {
+            "type": "string",
+            "nullable": true,
+            "displayName": "Risk Rating",
+            "description": "",
+            "allowSort": false
+          },
+          "riskScore": {
+            "type": "number",
+            "format": "double",
+            "nullable": true,
+            "displayName": "Risk Score",
+            "description": "",
+            "allowSort": false
+          }
+        },
+        "additionalProperties": false
+      },
+      "CountyInfo": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int32",
+            "displayName": "Id",
+            "description": "",
+            "allowSort": false
+          },
+          "fips": {
+            "type": "string",
+            "nullable": true,
+            "displayName": "Fips",
+            "description": "",
+            "allowSort": false
+          },
+          "name": {
+            "type": "string",
+            "nullable": true,
+            "displayName": "Name",
+            "description": "",
+            "allowSort": false
+          },
+          "state": {
+            "type": "string",
+            "nullable": true,
+            "displayName": "State",
+            "description": "",
+            "allowSort": false
+          },
+          "population": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true,
+            "displayName": "Population",
+            "description": "",
+            "allowSort": false
+          },
+          "populationYear": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true,
+            "displayName": "Population Year",
+            "description": "",
+            "allowSort": false
+          },
+          "landAreaSqMi": {
+            "type": "number",
+            "format": "double",
+            "nullable": true,
+            "displayName": "Land Area Sq Mi",
+            "description": "",
+            "allowSort": false
+          },
+          "waterAreaSqMi": {
+            "type": "number",
+            "format": "double",
+            "nullable": true,
+            "displayName": "Water Area Sq Mi",
+            "description": "",
+            "allowSort": false
+          },
+          "density": {
+            "type": "number",
+            "format": "double",
+            "nullable": true,
+            "displayName": "Density",
+            "description": "",
+            "allowSort": false
+          },
+          "latitude": {
+            "type": "number",
+            "format": "double",
+            "nullable": true,
+            "displayName": "Latitude",
+            "description": "",
+            "allowSort": false
+          },
+          "longitude": {
+            "type": "number",
+            "format": "double",
+            "nullable": true,
+            "displayName": "Longitude",
+            "description": "",
+            "allowSort": false
+          },
+          "cbsaCode": {
+            "type": "string",
+            "nullable": true,
+            "displayName": "Cbsa Code",
+            "description": "",
+            "allowSort": false
+          },
+          "metro": {
+            "type": "string",
+            "nullable": true,
+            "displayName": "Metro",
+            "description": "",
+            "allowSort": false
+          },
+          "nriRiskRating": {
+            "type": "string",
+            "nullable": true,
+            "displayName": "Nri Risk Rating",
+            "description": "",
+            "allowSort": false
+          },
+          "nriRiskScore": {
+            "type": "number",
+            "format": "double",
+            "nullable": true,
+            "displayName": "Nri Risk Score",
+            "description": "",
+            "allowSort": false
+          },
+          "topHazards": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CountyHazardInfo"
+            },
+            "nullable": true,
+            "displayName": "Top Hazards",
+            "description": "",
+            "allowSort": false
+          }
+        },
+        "additionalProperties": false
+      },
+      "MetroInfo": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int32",
+            "displayName": "Id",
+            "description": "",
+            "allowSort": false
+          },
+          "code": {
+            "type": "string",
+            "nullable": true,
+            "displayName": "Code",
+            "description": "",
+            "allowSort": false
+          },
+          "title": {
+            "type": "string",
+            "nullable": true,
+            "displayName": "Title",
+            "description": "",
+            "allowSort": false
+          },
+          "type": {
+            "type": "string",
+            "nullable": true,
+            "displayName": "Type",
+            "description": "",
+            "allowSort": false
+          },
+          "csaCode": {
+            "type": "string",
+            "nullable": true,
+            "displayName": "Csa Code",
+            "description": "",
+            "allowSort": false
+          },
+          "csaTitle": {
+            "type": "string",
+            "nullable": true,
+            "displayName": "Csa Title",
+            "description": "",
+            "allowSort": false
+          },
+          "population": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true,
+            "displayName": "Population",
+            "description": "",
+            "allowSort": false
+          },
+          "populationYear": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true,
+            "displayName": "Population Year",
+            "description": "",
+            "allowSort": false
+          },
+          "counties": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CountyInfo"
+            },
+            "nullable": true,
+            "displayName": "Counties",
+            "description": "",
+            "allowSort": false
+          }
+        },
+        "additionalProperties": false
+      },
+      "ProblemDetails": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "nullable": true,
+            "displayName": "Type",
+            "description": "",
+            "allowSort": false
+          },
+          "title": {
+            "type": "string",
+            "nullable": true,
+            "displayName": "Title",
+            "description": "",
+            "allowSort": false
+          },
+          "status": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true,
+            "displayName": "Status",
+            "description": "",
+            "allowSort": false
+          },
+          "detail": {
+            "type": "string",
+            "nullable": true,
+            "displayName": "Detail",
+            "description": "",
+            "allowSort": false
+          },
+          "instance": {
+            "type": "string",
+            "nullable": true,
+            "displayName": "Instance",
+            "description": "",
+            "allowSort": false
+          }
+        },
+        "additionalProperties": { }
+      },
+      "ProfileInfo": {
+        "type": "object",
+        "properties": {
+          "survey": {
+            "type": "string",
+            "nullable": true,
+            "displayName": "Survey",
+            "description": "",
+            "allowSort": false
+          },
+          "medianAge": {
+            "type": "number",
+            "format": "double",
+            "nullable": true,
+            "displayName": "Median Age",
+            "description": "",
+            "allowSort": false
+          },
+          "medianHouseholdIncome": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true,
+            "displayName": "Median Household Income",
+            "description": "",
+            "allowSort": false
+          },
+          "medianHouseholdIncomeMoe": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true,
+            "displayName": "Median Household Income Moe",
+            "description": "",
+            "allowSort": false
+          },
+          "perCapitaIncome": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true,
+            "displayName": "Per Capita Income",
+            "description": "",
+            "allowSort": false
+          },
+          "medianHomeValue": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true,
+            "displayName": "Median Home Value",
+            "description": "",
+            "allowSort": false
+          },
+          "medianGrossRent": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true,
+            "displayName": "Median Gross Rent",
+            "description": "",
+            "allowSort": false
+          },
+          "households": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true,
+            "displayName": "Households",
+            "description": "",
+            "allowSort": false
+          },
+          "housingUnits": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true,
+            "displayName": "Housing Units",
+            "description": "",
+            "allowSort": false
+          },
+          "ownerOccupiedPct": {
+            "type": "number",
+            "format": "double",
+            "nullable": true,
+            "displayName": "Owner Occupied Pct",
+            "description": "",
+            "allowSort": false
+          },
+          "bachelorsOrHigherPct": {
+            "type": "number",
+            "format": "double",
+            "nullable": true,
+            "displayName": "Bachelors Or Higher Pct",
+            "description": "",
+            "allowSort": false
+          },
+          "povertyPct": {
+            "type": "number",
+            "format": "double",
+            "nullable": true,
+            "displayName": "Poverty Pct",
+            "description": "",
+            "allowSort": false
+          },
+          "unemploymentPct": {
+            "type": "number",
+            "format": "double",
+            "nullable": true,
+            "displayName": "Unemployment Pct",
+            "description": "",
+            "allowSort": false
+          },
+          "populationMoe": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true,
+            "displayName": "Population Moe",
+            "description": "",
+            "allowSort": false
+          }
+        },
+        "additionalProperties": false
+      },
+      "SourceInfo": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "nullable": true,
+            "displayName": "Id",
+            "description": "",
+            "allowSort": false
+          },
+          "name": {
+            "type": "string",
+            "nullable": true,
+            "displayName": "Name",
+            "description": "",
+            "allowSort": false
+          },
+          "url": {
+            "type": "string",
+            "nullable": true,
+            "displayName": "Url",
+            "description": "",
+            "allowSort": false
+          },
+          "license": {
+            "type": "string",
+            "nullable": true,
+            "displayName": "License",
+            "description": "",
+            "allowSort": false
+          },
+          "attribution": {
+            "type": "string",
+            "nullable": true,
+            "displayName": "Attribution",
+            "description": "",
+            "allowSort": false
+          },
+          "vintage": {
+            "type": "string",
+            "nullable": true,
+            "displayName": "Vintage",
+            "description": "",
+            "allowSort": false
+          },
+          "datasets": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "nullable": true,
+            "displayName": "Datasets",
+            "description": "",
+            "allowSort": false
+          },
+          "loadedAt": {
+            "type": "string",
+            "nullable": true,
+            "example": "2018-01-09T14:04:06Z",
+            "displayName": "Loaded At",
+            "description": "",
+            "allowSort": false,
+            "specialType": "LocalDateTime"
+          }
+        },
+        "additionalProperties": false
+      },
+      "StateInfo": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int32",
+            "displayName": "Id",
+            "description": "",
+            "allowSort": false
+          },
+          "name": {
+            "type": "string",
+            "nullable": true,
+            "displayName": "Name",
+            "description": "",
+            "allowSort": false
+          },
+          "abbr": {
+            "type": "string",
+            "nullable": true,
+            "displayName": "Abbr",
+            "description": "",
+            "allowSort": false
+          },
+          "population": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true,
+            "displayName": "Population",
+            "description": "",
+            "allowSort": false
+          },
+          "populationYear": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true,
+            "displayName": "Population Year",
+            "description": "",
+            "allowSort": false
+          },
+          "fips": {
+            "type": "string",
+            "nullable": true,
+            "displayName": "Fips",
+            "description": "",
+            "allowSort": false
+          },
+          "landAreaSqMi": {
+            "type": "number",
+            "format": "double",
+            "nullable": true,
+            "displayName": "Land Area Sq Mi",
+            "description": "",
+            "allowSort": false
+          },
+          "capitalCity": {
+            "type": "string",
+            "nullable": true,
+            "displayName": "Capital City",
+            "description": "",
+            "allowSort": false
+          },
+          "countyCount": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true,
+            "displayName": "County Count",
+            "description": "",
+            "allowSort": false
+          }
+        },
+        "additionalProperties": false
+      },
+      "ZipCountyInfo": {
+        "type": "object",
+        "properties": {
+          "countyFips": {
+            "type": "string",
+            "nullable": true,
+            "displayName": "County Fips",
+            "description": "",
+            "allowSort": false
+          },
+          "county": {
+            "type": "string",
+            "nullable": true,
+            "displayName": "County",
+            "description": "",
+            "allowSort": false
+          },
+          "state": {
+            "type": "string",
+            "nullable": true,
+            "displayName": "State",
+            "description": "",
+            "allowSort": false
+          },
+          "resRatio": {
+            "type": "number",
+            "format": "double",
+            "displayName": "Res Ratio",
+            "description": "",
+            "allowSort": false
+          },
+          "busRatio": {
+            "type": "number",
+            "format": "double",
+            "displayName": "Bus Ratio",
+            "description": "",
+            "allowSort": false
+          },
+          "othRatio": {
+            "type": "number",
+            "format": "double",
+            "displayName": "Oth Ratio",
+            "description": "",
+            "allowSort": false
+          },
+          "totRatio": {
+            "type": "number",
+            "format": "double",
+            "displayName": "Tot Ratio",
+            "description": "",
+            "allowSort": false
+          }
+        },
+        "additionalProperties": false
+      },
+      "ZipInfo": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int32",
+            "displayName": "Id",
+            "description": "",
+            "allowSort": false
+          },
+          "name": {
+            "type": "string",
+            "nullable": true,
+            "displayName": "Name",
+            "description": "",
+            "allowSort": false
+          },
+          "city": {
+            "type": "string",
+            "nullable": true,
+            "displayName": "City",
+            "description": "",
+            "allowSort": false
+          },
+          "state": {
+            "type": "string",
+            "nullable": true,
+            "displayName": "State",
+            "description": "",
+            "allowSort": false
+          },
+          "latitude": {
+            "type": "number",
+            "format": "double",
+            "displayName": "Latitude",
+            "description": "",
+            "allowSort": false
+          },
+          "longitude": {
+            "type": "number",
+            "format": "double",
+            "displayName": "Longitude",
+            "description": "",
+            "allowSort": false
+          },
+          "country": {
+            "type": "string",
+            "nullable": true,
+            "displayName": "Country",
+            "description": "",
+            "allowSort": false
+          },
+          "population": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true,
+            "displayName": "Population",
+            "description": "",
+            "allowSort": false
+          },
+          "populationYear": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true,
+            "displayName": "Population Year",
+            "description": "",
+            "allowSort": false
+          },
+          "isResidential": {
+            "type": "boolean",
+            "nullable": true,
+            "displayName": "Is Residential",
+            "description": "",
+            "allowSort": false
+          },
+          "parentZcta": {
+            "type": "string",
+            "nullable": true,
+            "displayName": "Parent Zcta",
+            "description": "",
+            "allowSort": false
+          },
+          "county": {
+            "type": "string",
+            "nullable": true,
+            "displayName": "County",
+            "description": "",
+            "allowSort": false
+          },
+          "countyFips": {
+            "type": "string",
+            "nullable": true,
+            "displayName": "County Fips",
+            "description": "",
+            "allowSort": false
+          },
+          "metro": {
+            "type": "string",
+            "nullable": true,
+            "displayName": "Metro",
+            "description": "",
+            "allowSort": false
+          },
+          "cbsaCode": {
+            "type": "string",
+            "nullable": true,
+            "displayName": "Cbsa Code",
+            "description": "",
+            "allowSort": false
+          },
+          "landAreaSqMi": {
+            "type": "number",
+            "format": "double",
+            "nullable": true,
+            "displayName": "Land Area Sq Mi",
+            "description": "",
+            "allowSort": false
+          },
+          "density": {
+            "type": "number",
+            "format": "double",
+            "nullable": true,
+            "displayName": "Density",
+            "description": "",
+            "allowSort": false
+          },
+          "congressionalDistrict": {
+            "type": "string",
+            "nullable": true,
+            "displayName": "Congressional District",
+            "description": "",
+            "allowSort": false
+          },
+          "timeZone": {
+            "type": "string",
+            "nullable": true,
+            "displayName": "Time Zone",
+            "description": "",
+            "allowSort": false
+          },
+          "utcOffset": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true,
+            "displayName": "Utc Offset",
+            "description": "",
+            "allowSort": false
+          },
+          "observesDst": {
+            "type": "boolean",
+            "nullable": true,
+            "displayName": "Observes Dst",
+            "description": "",
+            "allowSort": false
+          },
+          "elevationFt": {
+            "type": "number",
+            "format": "double",
+            "nullable": true,
+            "displayName": "Elevation Ft",
+            "description": "",
+            "allowSort": false
+          },
+          "matchMethod": {
+            "type": "string",
+            "nullable": true,
+            "displayName": "Match Method",
+            "description": "",
+            "allowSort": false
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  }
+}

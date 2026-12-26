@@ -1,0 +1,18 @@
+<Solution>
+  <Folder Name="/artifacts/">
+    <File Path="Directory.Build.props" />
+    <File Path="Directory.Build.targets" />
+    <File Path="Directory.Packages.props" />
+    <File Path="nuget.config" />
+  </Folder>
+  <Project Path="Nullref.Geolocation.DataStorage/Nullref.Geolocation.DataStorage.csproj" Id="19d02c91-3a33-4485-9510-061f3d3be0ed" />
+  <Project Path="Nullref.Geolocation.LocationService.Tests/Nullref.Geolocation.LocationService.Tests.csproj" />
+  <Project Path="Nullref.Geolocation.LocationService/Nullref.Geolocation.LocationService.csproj" Id="ad600b12-d73a-43a3-afd7-2b5d09ff8b98" />
+  <Project Path="Nullref.Geolocation.DataStorage.Migrations/Nullref.Geolocation.DataStorage.Migrations.csproj" />
+  <Project Path="Nullref.Geolocation.DataBuilder/Nullref.Geolocation.DataBuilder.csproj" />
+  <Project Path="Nullref.Geolocation.ApiGateway.Tests/Nullref.Geolocation.ApiGateway.Tests.csproj" />
+  <Project Path="Nullref.Geolocation.ApiGateway/Nullref.Geolocation.ApiGateway.csproj" />
+  <Project Path="Nullref.Geolocation.ApiGateway.ApiClient/Nullref.Geolocation.ApiGateway.ApiClient.csproj" />
+  <Project Path="Nullref.Geolocation.ApiGateway.TestHarness/Nullref.Geolocation.ApiGateway.TestHarness.csproj" />
+</Solution>
+

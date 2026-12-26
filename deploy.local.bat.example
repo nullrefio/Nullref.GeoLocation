@@ -1,0 +1,4 @@
+@echo off
+REM Copy to deploy.local.bat (gitignored) and fill in your own server.
+set "LIGHTSAIL_HOST=user@your-server"
+set "SSH_KEY=C:\path\to\your-key.pem"

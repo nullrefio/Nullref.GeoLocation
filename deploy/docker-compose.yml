@@ -1,0 +1,73 @@
+# Runs postgres, a one-off migrate job and the API. There is deliberately no
+# web/TLS service here: an external reverse proxy on the same host serves the
+# website and forwards /api/ to the `geo-api` container over the shared
+# external `shared-web` Docker network. See README.md in this folder.
+
+services:
+  postgres:
+    # PostGIS build of the same major version (18), so the existing pgdata18 volume is reused. Confirm the
+    # exact tag on Docker Hub (postgis/postgis) before the first deploy; the extension itself is created by
+    # the EF migration (CREATE EXTENSION IF NOT EXISTS postgis).
+    image: postgis/postgis:18-3.6-alpine
+    restart: unless-stopped
+    ports:
+      # Published on 5441 so it does not collide with other Postgres instances on
+      # the host. Keep it closed in the firewall, or limit it to your own IP.
+      # (Containers on the compose network still use postgres:5432.)
+      - "5441:5432"
+    environment:
+      POSTGRES_DB: geolocation
+      POSTGRES_USER: geolocation
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      # PostgreSQL 18+ images keep data in a major-version subdirectory, so the
+      # mount is the parent /var/lib/postgresql (not .../data). The volume is
+      # named pgdata18 so it never collides with the old PG16 `pgdata` volume,
+      # which deploy.bat removes.
+      - pgdata18:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U geolocation"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  # One-off job: applies EF Core migrations and bulk-seeds the state/city/zip
+  # tables via Postgres COPY from the Migrations project's SeedData/*.csv
+  # files, then exits. `api` waits for it to finish successfully before it
+  # starts. Idempotent - safe to re-run on every deploy.
+  migrate:
+    build:
+      context: ./migrations
+      dockerfile: ../Dockerfile.migrations
+    environment:
+      ConnectionStrings__GeoLocation: Host=postgres;Port=5432;Database=geolocation;Username=geolocation;Password=${POSTGRES_PASSWORD}
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  api:
+    build:
+      context: ./api
+      dockerfile: ../Dockerfile.api
+    # Fixed name so the reverse proxy can reach this container by
+    # name (http://geo-api:8080) once it's attached to shared-web below.
+    container_name: geo-api
+    restart: unless-stopped
+    environment:
+      ASPNETCORE_URLS: http://+:8080
+      ConnectionStrings__GeoLocation: Host=postgres;Port=5432;Database=geolocation;Username=geolocation;Password=${POSTGRES_PASSWORD}
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    networks:
+      # `default` talks to postgres/migrate as usual; `shared-web` is what
+      # lets the reverse proxy's container reach this one.
+      - default
+      - shared-web
+
+networks:
+  shared-web:
+    external: true
+
+volumes:
+  pgdata18:

@@ -1,0 +1,17 @@
+# Docker build context is the repo root; only src/ + docker/ are needed.
+**/bin/
+**/obj/
+**/node_modules/
+**/.vs/
+.git/
+.github/
+.vs/
+deploy/
+deploy-out/
+_tmp_stage/
+deploy-run.log
+src/Nullref.Geolocation.Website/dist/
+src/Nullref.Geolocation.Website/coverage/
+src/Nullref.Geolocation.ApiGateway.ApiClient/
+src/Nullref.Geolocation.ApiGateway.TestHarness/
+src/Nullref.Geolocation.ApiGateway.Tests/

@@ -1,0 +1,40 @@
+# Local Docker Desktop stack for Nullref.GeoLocation.
+# Runs ONLY the API; it connects to the PostgreSQL already running on your machine
+# (reached from the container as host.docker.internal).
+# Run via docker\install.ps1, or:  docker compose -f docker/docker-compose.yml up -d --build
+name: nullref-geolocation
+
+x-db: &db
+  ConnectionStrings__GeoLocation: ${GEO_DB_CONNECTION:-Host=host.docker.internal;Port=5432;Database=geolocation;Username=postgres;Password=postgres}
+
+services:
+  api:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+      target: api
+    restart: unless-stopped
+    environment: *db
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    ports:
+      - "${API_PORT:-5200}:8080"
+
+  # Optional one-off job (only if the DB schema/data is missing): applies EF migrations
+  # and seeds state/city/zip. Idempotent. Run with: install.ps1 -Migrate
+  migrate:
+    profiles: ["migrate"]
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+      target: migrations
+    environment:
+      <<: *db
+      # Data lives outside git: the DataBuilder's output folder (default D:\geo\seed) is mounted read-only.
+      GEO_SEED_DIR: /geo-seed
+      GEO_BOUNDARY_DIR: /geo-boundaries
+    volumes:
+      - ${GEO_DATA_DIR:-D:/geo}/seed:/geo-seed:ro
+      - ${GEO_DATA_DIR:-D:/geo}/boundaries:/geo-boundaries
+    extra_hosts:
+      - "host.docker.internal:host-gateway"

@@ -1,0 +1,62 @@
+<Project>
+  <PropertyGroup>
+    <!-- Enable centralized package version management -->
+    <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+    <!-- Lets TestHarness float to whatever ApiClient version was last packed to the local feed -->
+    <CentralPackageFloatingVersionsEnabled>true</CentralPackageFloatingVersionsEnabled>
+    <!-- Date-based version: YYYY.MMDD.HHmm -->
+    <VersionDate>$([System.DateTime]::UtcNow.ToString("yyyy.MMdd.HHmm"))</VersionDate>
+    <Version>$(VersionDate)</Version>
+    <!--<AssemblyVersion>$(VersionDate)</AssemblyVersion>
+    <FileVersion>$(VersionDate)</FileVersion>-->
+    <InformationalVersion>$(VersionDate)</InformationalVersion>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- EF Core / PostgreSQL packages -->
+    <PackageVersion Include="Microsoft.EntityFrameworkCore" Version="10.0.5" />
+    <PackageVersion Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.5" />
+    <PackageVersion Include="EFCore.NamingConventions" Version="10.0.1" />
+    <PackageVersion Include="Npgsql" Version="10.0.3" />
+    <PackageVersion Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="10.0.3" />
+    <PackageVersion Include="Microsoft.AspNetCore.OpenApi" Version="10.0.0" />
+    <PackageVersion Include="Swashbuckle.AspNetCore" Version="6.9.0" />
+    <PackageVersion Include="Swashbuckle.AspNetCore.Annotations" Version="6.9.0" />
+    <!-- Serilog (ApiGateway host logging + TestHarness console logging) -->
+    <PackageVersion Include="Serilog.AspNetCore" Version="9.0.0" />
+    <PackageVersion Include="Serilog.Extensions.Logging" Version="10.0.0" />
+    <PackageVersion Include="Serilog.Formatting.Compact" Version="3.0.0" />
+    <PackageVersion Include="Serilog.Settings.Configuration" Version="10.0.1" />
+    <PackageVersion Include="Serilog.Sinks.Console" Version="6.0.0" />
+    <PackageVersion Include="NodaTime" Version="3.3.7" />
+    <PackageVersion Include="NodaTime.Serialization.SystemTextJson" Version="1.3.0" />
+    <PackageVersion Include="NSwag.CodeGeneration" Version="14.6.3" />
+    <PackageVersion Include="NSwag.CodeGeneration.CSharp" Version="14.6.3" />
+    <PackageVersion Include="NSwag.Core" Version="14.6.3" />
+    <PackageVersion Include="NSwag.MSBuild" Version="14.2.0" />
+    <PackageVersion Include="Nullref.Common.ModelBases" Version="2026.1010.750" />
+    <PackageVersion Include="Nullref.Common.SwaggerConfiguration" Version="2026.1010.750" />
+    <PackageVersion Include="Nullref.Common.SwaggerGeneration" Version="2026.1010.750" />
+    <!-- Consumed by TestHarness as a real NuGet package from the local nullref-nuget feed -->
+    <PackageVersion Include="System.ComponentModel.Annotations" Version="5.0.0" />
+    <PackageVersion Include="System.Text.Json" Version="10.0.0" />
+    <!-- Configuration packages (plain console apps that load appsettings.json without the ASP.NET Core shared framework) -->
+    <PackageVersion Include="Microsoft.Extensions.Configuration" Version="10.0.0" />
+    <PackageVersion Include="Microsoft.Extensions.Configuration.Json" Version="10.0.0" />
+    <PackageVersion Include="Microsoft.Extensions.Configuration.EnvironmentVariables" Version="10.0.0" />
+    <!-- DataBuilder / spatial -->
+    <PackageVersion Include="NetTopologySuite" Version="2.6.0" />
+    <PackageVersion Include="NetTopologySuite.IO.Esri.Shapefile" Version="1.2.0" />
+    <PackageVersion Include="NetTopologySuite.IO.GeoJSON4STJ" Version="4.0.0" />
+    <PackageVersion Include="Npgsql.NetTopologySuite" Version="10.0.3" />
+    <PackageVersion Include="Npgsql.EntityFrameworkCore.PostgreSQL.NetTopologySuite" Version="10.0.3" />
+    <PackageVersion Include="ClosedXML" Version="0.104.2" />
+    <!-- Test packages -->
+    <PackageVersion Include="Microsoft.AspNetCore.Mvc.Testing" Version="10.0.0" />
+    <PackageVersion Include="Microsoft.EntityFrameworkCore.InMemory" Version="10.0.5" />
+    <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
+    <PackageVersion Include="Moq" Version="4.20.72" />
+    <PackageVersion Include="coverlet.collector" Version="6.0.4" />
+    <PackageVersion Include="xunit" Version="2.9.3" />
+    <PackageVersion Include="xunit.runner.visualstudio" Version="3.1.1" />
+  </ItemGroup>
+</Project>

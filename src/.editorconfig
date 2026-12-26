@@ -1,0 +1,66 @@
+root = true
+
+[*]
+charset = utf-8
+end_of_line = crlf
+insert_final_newline = true
+trim_trailing_whitespace = true
+
+[*.{json,xml,csproj,props,targets,slnx,yml,yaml}]
+indent_style = space
+indent_size = 2
+
+[*.sh]
+end_of_line = lf
+
+[*.cs]
+indent_style = space
+indent_size = 4
+dotnet_sort_system_directives_first = true
+dotnet_separate_import_directive_groups = false
+
+csharp_style_namespace_declarations = file_scoped:warning
+csharp_new_line_before_open_brace = all
+csharp_new_line_before_else = true
+csharp_new_line_before_catch = true
+csharp_new_line_before_finally = true
+
+# Accessibility modifiers are required
+dotnet_style_require_accessibility_modifiers = always:error
+dotnet_diagnostic.IDE0040.severity = none
+
+# Field naming: _camelCase for instance fields, s_camelCase for static fields
+dotnet_naming_rule.instance_fields_underscore.symbols = instance_fields
+dotnet_naming_rule.instance_fields_underscore.style = underscore_camel
+dotnet_naming_rule.instance_fields_underscore.severity = suggestion
+dotnet_naming_rule.static_fields_s.symbols = static_fields
+dotnet_naming_rule.static_fields_s.style = s_camel
+dotnet_naming_rule.static_fields_s.severity = suggestion
+dotnet_naming_symbols.instance_fields.applicable_kinds = field
+dotnet_naming_symbols.instance_fields.applicable_accessibilities = private, internal, protected
+dotnet_naming_symbols.static_fields.applicable_kinds = field
+dotnet_naming_symbols.static_fields.applicable_accessibilities = private, internal, protected
+dotnet_naming_symbols.static_fields.required_modifiers = static
+dotnet_naming_style.underscore_camel.required_prefix = _
+dotnet_naming_style.underscore_camel.capitalization = camel_case
+dotnet_naming_style.s_camel.required_prefix = s_
+dotnet_naming_style.s_camel.capitalization = camel_case
+
+dotnet_diagnostic.IDE0035.severity = warning
+dotnet_diagnostic.IDE0036.severity = warning
+dotnet_diagnostic.IDE0044.severity = warning
+dotnet_diagnostic.IDE0051.severity = warning
+dotnet_diagnostic.IDE0055.severity = warning
+dotnet_diagnostic.IDE0060.severity = warning
+
+# Accepted: non-nullable strings without initialisers, obsolete use, missing XML docs, test-name underscores
+dotnet_diagnostic.CS8618.severity = none
+dotnet_diagnostic.CS0618.severity = none
+dotnet_diagnostic.CS1591.severity = none
+dotnet_diagnostic.CA1707.severity = none
+dotnet_diagnostic.xUnit1004.severity = none
+
+# Generated code
+[*.g.cs]
+generated_code = true
+dotnet_diagnostic.IDE0040.severity = none

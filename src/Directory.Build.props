@@ -1,0 +1,10 @@
+<Project>
+  <PropertyGroup>
+	<!-- Disable SDK's PackRelease behavior which forces dotnet pack to use Release by default -->
+	<PackRelease>false</PackRelease>
+	<!-- NuGet audit warnings are suppressed solution-wide (standards section 2) -->
+	<NoWarn>$(NoWarn);NU1902;NU1903</NoWarn>
+	<!-- Output all NuGet packages to a shared local folder -->
+	<PackageOutputPath>C:\code\nullref-nuget</PackageOutputPath>
+  </PropertyGroup>
+</Project>
